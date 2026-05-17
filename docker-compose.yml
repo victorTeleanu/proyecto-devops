@@ -1,0 +1,18 @@
+version: '3.9'
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile.jenkins
+    container_name: jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Este volumen inyecta tus archivos locales en el workspace del proyecto
+      - ./:/var/jenkins_home/workspace/practica-DevOps
+    privileged: true
+volumes:
+  jenkins_home:

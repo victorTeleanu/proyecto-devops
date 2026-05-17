@@ -1,0 +1,10 @@
+# Directorios locales y plugins de Terraform
+terraform/.terraform/
+
+# Archivos de estado de Terraform (¡NUNCA SE SUBEN!)
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/.terraform.tfstate.lock.info
+
+# Archivos generados dinámicamente en el Pipeline
+output_ip.txt

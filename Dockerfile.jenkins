@@ -1,0 +1,5 @@
+FROM jenkins/jenkins:lts
+USER root
+
+# Instalamos el cliente de Docker dentro de Jenkins
+RUN apt-get update && apt-get install -y docker.io
