@@ -71,3 +71,40 @@ Una vez el pipeline finalice con estado `"SUCCESS"`, los servicios estarán expu
 * **Página Web (Apache):** [http://localhost:8081](http://localhost:8081)
 * **Prometheus:** [http://localhost:9090](http://localhost:9090)
 * **Grafana:** [http://localhost:3000](http://localhost:3000)
+
+## Ejemplo de un despliegue
+A continuación se muestra el proceso de configuración, ejecución y resultado final del proyecto basándonos en el entorno desplegado:
+
+### Fase 1: Configuración inicial de Jenkins
+
+1. **Desbloqueo del orquestador:** Obtención de la contraseña inicial consultando los logs del contenedor de Jenkins.
+   ![Desbloqueo de Jenkins](./assets/1.png)
+
+2. **Instalación de dependencias:** Selección e instalación de los plugins sugeridos por la comunidad.
+   ![Selección de plugins](./assets/2.png)
+   ![Instalación de plugins](./assets/3.png)
+
+3. **Configuración de acceso:** Creación del usuario administrador principal del sistema.
+   ![Creación de usuario](./assets/4.png)
+
+4. **URL de la instancia:** Confirmación de la ruta de acceso al servidor.
+   ![Configuración de instancia](./assets/5.png)
+
+### Fase 2: Creación del Pipeline CI/CD
+
+5. **Nueva tarea:** Creación de un nuevo proyecto de tipo "Pipeline" llamado `practica-DevOps`.
+   ![Creación del Pipeline](./assets/6.png)
+
+6. **Definición del flujo:** Configuración del script del pipeline (el contenido de nuestro `Jenkinsfile`) que orquestará Terraform, Ansible y Docker.
+   ![Configuración del script](./assets/7.png)
+
+### Fase 3: Resultados y monitorización
+
+7. **Despliegue exitoso (Apache):** Verificación de que la infraestructura se ha aprovisionado y la página web se está sirviendo correctamente.
+   ![Página web en Apache](./assets/8.png)
+
+8. **Configuración de métricas:** Integración de Prometheus (`http://localhost:9090`) como origen de datos (Data Source) dentro de Grafana.
+   ![Data source en Grafana](./assets/9.png)
+
+9. **Observabilidad (Grafana):** Visualización del estado del servidor (CPU, memoria, tráfico de red) a través de un Dashboard alimentado por Node Exporter.
+   ![Dashboard de Grafana](./assets/10.png)
